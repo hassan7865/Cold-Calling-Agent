@@ -67,11 +67,9 @@ export default function RegisterPage() {
   );
 
   return (
-    <div className="relative min-h-dvh bg-[#070e1d] text-on-surface selection:bg-primary/30 selection:text-on-primary">
+    <div className="relative min-h-dvh bg-[#0B0C0E] text-on-surface selection:bg-primary/30 selection:text-on-primary">
       {/* Ambient background — same as login */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-[20%] -top-[30%] h-[min(90vw,520px)] w-[min(90vw,520px)] rounded-full bg-primary/[0.12] blur-[100px]" />
-        <div className="absolute -right-[15%] top-1/3 h-[min(70vw,420px)] w-[min(70vw,420px)] rounded-full bg-secondary/8 blur-[90px]" />
         <div className="absolute bottom-0 left-1/2 h-px w-[min(100%,48rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
       </div>
 

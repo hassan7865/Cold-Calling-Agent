@@ -278,8 +278,6 @@ export function ReportsDashboard() {
     <div className="mx-auto grid h-full min-h-0 min-w-0 w-full max-w-[1600px] grid-rows-[auto_minmax(0,1fr)] gap-6 sm:gap-8">
       <div className="min-w-0">
         <div className="relative overflow-hidden rounded-2xl border-0 bg-surface-container-low/40 p-5 shadow-xl shadow-black/15 sm:p-7">
-          <div className="pointer-events-none absolute -left-16 top-0 h-56 w-56 rounded-full bg-primary/10 blur-[90px]" />
-          <div className="pointer-events-none absolute -right-16 bottom-0 h-52 w-52 rounded-full bg-secondary/10 blur-[90px]" />
           <header className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">

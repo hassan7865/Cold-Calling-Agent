@@ -30,15 +30,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   const navLinkClass = (href: string) =>
     cn(
-      "gap-2 text-sm font-medium transition-colors",
+      "gap-2 rounded-sm px-3 text-sm font-medium transition-colors",
       pathname === href || pathname.startsWith(`${href}/`)
-        ? "bg-surface-container-high text-on-surface shadow-sm"
-        : "text-on-surface-variant hover:bg-surface-container-high/60 hover:text-on-surface",
+        ? "bg-[#F59E0B] font-semibold text-[#101113] hover:bg-[#F59E0B]/95 hover:text-[#101113]"
+        : "text-[#A1A6B0] hover:bg-[#242830] hover:text-[#F2EFE9]",
     );
 
   return (
-    <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-background text-on-surface">
-      <header className="z-50 shrink-0 border-b border-outline-variant/20 bg-surface-container-low/95 backdrop-blur-md supports-[backdrop-filter]:bg-surface-container-low/80">
+    <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-[#101113] text-[#F2EFE9]">
+      <header className="z-50 shrink-0 border-b border-[#2E333D] bg-[#16181C]">
         <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-8">
             <Sheet>
@@ -117,11 +117,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               <DropdownMenuContent
                 align="end"
                 sideOffset={8}
-                className="w-[min(calc(100vw-2rem),17rem)] overflow-hidden rounded-xl border-0 bg-surface-container-highest p-0 shadow-xl shadow-black/20"
+                className="w-[min(calc(100vw-2rem),17rem)] overflow-hidden rounded-sm border border-[#2E333D] bg-[#1C1F24] p-0 shadow-xl shadow-black/40"
               >
-                <div className="relative border-b border-outline-variant/10 bg-gradient-to-br from-primary/[0.08] via-transparent to-transparent px-4 py-4">
-                  <div className="pointer-events-none absolute -right-6 -top-6 size-24 rounded-full bg-primary/10 blur-2xl" aria-hidden />
-                  <div className="relative flex items-center gap-3">
+                <div className="border-b border-[#2E333D] bg-[#16181C] px-4 py-4">
+                  <div className="flex items-center gap-3">
                     <Avatar className="size-11 shrink-0 border border-outline-variant/30 shadow-sm">
                       <AvatarFallback className="bg-surface-container-high text-sm font-bold text-primary">
                         {user?.name?.slice(0, 2).toUpperCase() ?? "AG"}

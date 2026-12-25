@@ -16,8 +16,6 @@ export function ActiveCallPanel() {
     <div className="grid h-full min-h-0 min-w-0 w-full grid-rows-[auto_minmax(0,1fr)] gap-6 sm:gap-8">
       <div className="min-w-0">
         <div className="relative overflow-hidden rounded-2xl border-0 bg-surface-container-low/40 p-5 shadow-xl shadow-black/15 sm:p-7">
-          <div className="pointer-events-none absolute -left-16 top-0 h-48 w-48 rounded-full bg-primary/10 blur-[90px]" />
-          <div className="pointer-events-none absolute -right-16 bottom-0 h-48 w-48 rounded-full bg-secondary/10 blur-[90px]" />
           <div className="relative flex flex-col gap-2">
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="border-primary/35 bg-primary/10 text-[10px] uppercase tracking-widest text-primary">Call log</Badge>
