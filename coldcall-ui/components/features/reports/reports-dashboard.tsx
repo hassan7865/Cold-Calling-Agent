@@ -266,7 +266,7 @@ export function ReportsDashboard() {
 
   if (query.isError) {
     return (
-      <Card className="rounded-2xl border-0 bg-surface-container p-8">
+      <Card className="rounded-sm border-0 bg-surface-container p-8">
         <p className="text-sm text-on-surface-variant">
           {getApiErrorMessage(query.error, "Could not load reports. Check that you are signed in and the API is running.")}
         </p>
@@ -277,7 +277,7 @@ export function ReportsDashboard() {
   return (
     <div className="mx-auto grid h-full min-h-0 min-w-0 w-full max-w-[1600px] grid-rows-[auto_minmax(0,1fr)] gap-6 sm:gap-8">
       <div className="min-w-0">
-        <div className="relative overflow-hidden rounded-2xl border-0 bg-surface-container-low/40 p-5 shadow-xl shadow-black/15 sm:p-7">
+        <div className="relative overflow-hidden rounded-sm border-0 bg-surface-container-low/40 p-5  sm:p-7">
           <header className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -298,9 +298,9 @@ export function ReportsDashboard() {
                 variant="secondary"
                 disabled
                 title="Export is not available yet"
-                className="w-full gap-2 rounded-xl border border-outline-variant/25 bg-surface-container-high sm:w-auto"
+                className="w-full gap-2 rounded-sm border border-outline-variant/25 bg-surface-container-high sm:w-auto"
               >
-                <span className="material-symbols-outlined text-sm">download</span>
+                <span className="mr-1 text-xs">↓</span>
                 <span className="text-xs font-bold uppercase tracking-widest">Export PDF</span>
               </Button>
             </div>
@@ -363,7 +363,7 @@ export function ReportsDashboard() {
         />
       </section>
 
-      <Card className="rounded-2xl border-0 bg-surface-container py-5 sm:py-6">
+      <Card className="rounded-sm border-0 bg-surface-container py-5 sm:py-6">
         <CardContent className="space-y-6 px-5 pt-0 sm:px-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0 space-y-1">
@@ -407,7 +407,7 @@ export function ReportsDashboard() {
               aria-label="Chart time range"
             >
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Chart range</p>
-              <div className="grid grid-cols-3 gap-1.5 rounded-2xl border-0 bg-surface-container-low/90 p-1.5 shadow-inner">
+              <div className="grid grid-cols-3 gap-1.5 rounded-sm border-0 bg-surface-container-low/90 p-1.5 ">
                 {RANGE_ORDER.map((key) => {
                   const cfg = RANGE_CONFIG[key];
                   const Icon = cfg.Icon;
@@ -422,7 +422,7 @@ export function ReportsDashboard() {
                       id={`range-tab-${key}`}
                       onClick={() => setRange(key)}
                       className={cn(
-                        "flex flex-col items-center gap-1 rounded-xl px-2 py-2.5 transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:py-3",
+                        "flex flex-col items-center gap-1 rounded-sm px-2 py-2.5 transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:py-3",
                         active
                           ? "bg-surface-container-highest text-on-surface shadow-md"
                           : "text-on-surface-variant hover:bg-surface-container-high/70 hover:text-on-surface",
@@ -523,7 +523,7 @@ export function ReportsDashboard() {
                   })}
                   </div>
                 </div>
-                <div className="overflow-x-auto rounded-xl border-0">
+                <div className="overflow-x-auto rounded-sm border-0">
                   <table className="w-full min-w-[480px] text-left text-xs">
                     <TableHeader className="border-b-0 bg-surface-container-low/80 text-on-surface-variant">
                       <TableRow className="border-b-0">
@@ -559,7 +559,7 @@ export function ReportsDashboard() {
               </div>
             </TooltipProvider>
           ) : (
-            <div className="flex h-[200px] items-center justify-center rounded-xl border-0 bg-surface-container-low/70">
+            <div className="flex h-[200px] items-center justify-center rounded-sm border-0 bg-surface-container-low/70">
               <p className="px-4 text-center text-sm text-on-surface-variant">No calls in this range yet.</p>
             </div>
           )}
@@ -567,11 +567,11 @@ export function ReportsDashboard() {
       </Card>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="rounded-2xl border-0 bg-surface-container py-5 lg:col-span-2">
+        <Card className="rounded-sm border-0 bg-surface-container py-5 lg:col-span-2">
           <CardContent className="space-y-5 px-5 pt-0 sm:px-6">
             <h3 className="text-lg font-bold tracking-tight">Segments by company industry</h3>
             {segments.length ? (
-              <div className="overflow-x-auto rounded-xl border-0">
+              <div className="overflow-x-auto rounded-sm border-0">
                 <table className="w-full min-w-[520px] text-left text-sm">
                   <TableHeader className="border-b-0 bg-surface-container-low/80 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                     <TableRow className="border-b-0">
@@ -594,13 +594,13 @@ export function ReportsDashboard() {
                 </table>
               </div>
             ) : (
-              <div className="rounded-xl border-0 bg-surface-container-low p-5">
+              <div className="rounded-sm border-0 bg-surface-container-low p-5">
                 <p className="text-sm text-on-surface-variant">No calls with linked company industry in this period.</p>
               </div>
             )}
           </CardContent>
         </Card>
-        <Card className="rounded-2xl border-0 bg-surface-container py-5">
+        <Card className="rounded-sm border-0 bg-surface-container py-5">
           <CardContent className="space-y-5 px-5 pt-0 sm:px-6">
             <h3 className="text-lg font-bold tracking-tight">Call outcome mix</h3>
             {breakdown.length ? (
@@ -621,7 +621,7 @@ export function ReportsDashboard() {
                 ))}
               </ul>
             ) : (
-              <div className="rounded-xl border-0 bg-surface-container-low p-5">
+              <div className="rounded-sm border-0 bg-surface-container-low p-5">
                 <p className="text-sm text-on-surface-variant">No outcomes recorded in this period.</p>
               </div>
             )}
@@ -629,11 +629,11 @@ export function ReportsDashboard() {
         </Card>
       </div>
 
-      <Card className="rounded-2xl border-0 bg-surface-container py-0">
+      <Card className="rounded-sm border-0 bg-surface-container py-0">
         <CardContent className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-start gap-3">
-            <div className="kinetic-gradient mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-on-primary">
-              <span className="material-symbols-outlined text-base">lightbulb</span>
+            <div className="bg-[#F59E0B] text-[#0A0B0D] mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-on-primary">
+              <span className="text-xs font-bold">✦</span>
             </div>
             <div>
               <p className="text-sm font-bold text-on-surface">{insight?.title ?? "Insight"}</p>
@@ -678,16 +678,16 @@ function MetricCard({
 }) {
   return (
     <Card
-      className={`group relative overflow-hidden rounded-2xl border-0 bg-surface-container p-4 transition-all hover:shadow-lg hover:shadow-primary/5 sm:p-5 ${className ?? ""}`}
+      className={`group relative overflow-hidden rounded-sm border-0 bg-surface-container p-4 transition-all hover:shadow-lg hover:shadow-primary/5 sm:p-5 ${className ?? ""}`}
     >
       <div className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-primary/10 blur-2xl" />
       <div className="absolute right-3 top-3 opacity-15 transition-opacity group-hover:opacity-30">
-        <span className="material-symbols-outlined text-3xl">{icon}</span>
+        <span className="font-mono text-xs uppercase text-[#F59E0B]">●</span>
       </div>
       <p className="mb-2 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant">{title}</p>
       <p className={`font-mono font-extrabold tracking-tight text-on-surface ${featured ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{value}</p>
       <div className={`mt-2 flex items-center gap-1 text-xs font-medium ${trendClass}`}>
-        <span className="material-symbols-outlined text-sm">{trendIcon}</span>
+        <span className="font-mono text-xs">↗</span>
         <span>{trend}</span>
       </div>
     </Card>

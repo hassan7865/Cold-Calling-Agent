@@ -1,7 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { CalendarCheck, PhoneCall, Percent, Timer, TrendingUp } from "lucide-react";
+import {
+  ArrowUpRight,
+  CalendarCheck,
+  Megaphone,
+  Percent,
+  Phone,
+  PhoneCall,
+  Timer,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ReportsSummaryResponse } from "@/types/reports";
 
@@ -19,73 +30,42 @@ function formatDuration(seconds: number | undefined): string {
   return s > 0 ? `${m}m ${s}s` : `${m}m`;
 }
 
-function StatCard({
+function TelemetryPlate({
   title,
   value,
   hint,
   icon: Icon,
   accent,
-  featured,
-  className,
+  progress,
 }: {
   title: string;
   value: string;
-  hint?: string;
+  hint: string;
   icon: LucideIcon;
-  accent: "primary" | "secondary" | "tertiary" | "muted";
-  featured?: boolean;
-  className?: string;
+  accent: string;
+  progress?: number;
 }) {
-  const accentRing = {
-    primary: "from-primary/25 via-primary/5 to-transparent",
-    secondary: "from-secondary/30 via-secondary/10 to-transparent",
-    tertiary: "from-tertiary/25 via-tertiary/5 to-transparent",
-    muted: "from-on-surface-variant/20 via-on-surface-variant/5 to-transparent",
-  }[accent];
-
-  const iconBg = {
-    primary: "bg-primary/15 text-primary ring-primary/25",
-    secondary: "bg-secondary/15 text-secondary ring-secondary/25",
-    tertiary: "bg-tertiary/15 text-tertiary ring-tertiary/25",
-    muted: "bg-surface-container-high text-on-surface-variant ring-outline-variant/30",
-  }[accent];
-
   return (
-    <div
-      className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border-0 bg-surface-container py-4 transition-all",
-        "hover:shadow-lg hover:shadow-primary/[0.03]",
-        className,
-      )}
-    >
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r to-transparent opacity-80",
-          accentRing,
-        )}
-      />
-      <div className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full bg-gradient-to-br from-primary/10 to-transparent blur-2xl transition-opacity group-hover:opacity-100" />
-      <div className="relative flex flex-1 flex-col px-4 sm:px-5">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant sm:text-xs">{title}</p>
-          <span
-            className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-xl ring-1 transition-transform group-hover:scale-105 sm:size-10",
-              iconBg,
-            )}
-          >
-            <Icon className="size-4 sm:size-[1.125rem]" aria-hidden />
-          </span>
-        </div>
-        <p
-          className={cn(
-            "mt-3 font-mono font-extrabold tabular-nums tracking-tight text-on-surface sm:mt-4",
-            featured ? "text-3xl sm:text-4xl lg:text-5xl lg:leading-none" : "text-2xl sm:text-3xl lg:text-4xl",
-          )}
-        >
+    <div className="flex flex-col justify-between bg-[#121418] p-5 transition-colors hover:bg-[#171A21]">
+      <div className="flex items-start justify-between gap-2">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A1A6B0]">
+          {title}
+        </p>
+        <Icon className={cn("size-4 shrink-0", accent)} aria-hidden />
+      </div>
+      <div className="mt-4">
+        <p className="font-[family-name:var(--font-archivo)] text-3xl font-extrabold tabular-nums tracking-tight text-[#F4F2ED]">
           {value}
         </p>
-        {hint ? <p className="mt-1 text-xs text-on-surface-variant">{hint}</p> : null}
+        <p className="mt-1 text-xs text-[#8690A0]">{hint}</p>
+        {typeof progress === "number" ? (
+          <div className="mt-3 h-1 w-full overflow-hidden bg-[#22262F]">
+            <div
+              className="h-full bg-[#F59E0B]"
+              style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -93,52 +73,122 @@ function StatCard({
 
 export function DashboardOverview({ summary }: { summary: ReportsSummaryResponse | null }) {
   const s = summary ?? undefined;
+  const callsToday = s?.calls_today ?? 0;
+  const connectRaw = s?.connect_rate ?? 0;
+  const connectPct = connectRaw <= 1 && connectRaw > 0 ? Math.round(connectRaw * 100) : Math.round(connectRaw);
 
   return (
-    <div>
-      <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant sm:mb-4">Today at a glance</h2>
-      <div className="grid auto-rows-min gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-5">
-        <StatCard
-          title="Calls today"
-          value={String(s?.calls_today ?? 0)}
-          hint="Outbound attempts logged for today"
-          icon={PhoneCall}
-          accent="primary"
-          featured
-          className="md:col-span-2 lg:col-span-6 lg:row-span-2 lg:min-h-[220px] lg:py-6"
-        />
-        <StatCard
-          title="Connect rate"
-          value={formatConnectRate(s?.connect_rate)}
-          hint="Reached a live contact"
-          icon={Percent}
-          accent="secondary"
-          className="md:col-span-2 lg:col-span-6 lg:col-start-7 lg:row-start-1"
-        />
-        <StatCard
-          title="Meetings booked"
-          value={String(s?.meetings_booked ?? 0)}
-          hint="From completed calls"
-          icon={CalendarCheck}
-          accent="tertiary"
-          className="md:col-span-1 lg:col-span-2 lg:col-start-7 lg:row-start-2"
-        />
-        <StatCard
-          title="Pipeline added"
-          value={String(s?.pipeline_added ?? 0)}
-          hint="New opportunities"
-          icon={TrendingUp}
-          accent="primary"
-          className="md:col-span-1 lg:col-span-2 lg:col-start-9 lg:row-start-2"
-        />
-        <StatCard
-          title="Avg. duration"
-          value={formatDuration(s?.avg_duration)}
-          hint="Connected calls only"
-          icon={Timer}
-          accent="muted"
-          className="md:col-span-2 lg:col-span-2 lg:col-start-11 lg:row-start-2"
-        />
+    <div className="space-y-6">
+      {/* Hairline Telemetry Strip */}
+      <div>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A6B0]">
+            Live Broadcast Telemetry
+          </h2>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#10B981]">
+            <span className="size-1.5 rounded-full bg-[#10B981]" />
+            SYNCED
+          </span>
+        </div>
+        <div className="grid grid-cols-1 divide-y divide-[#282D37] overflow-hidden rounded-sm border border-[#282D37] sm:grid-cols-2 sm:divide-x lg:grid-cols-5 lg:divide-y-0">
+          <TelemetryPlate
+            title="Calls Today"
+            value={String(callsToday)}
+            hint="Daily target: 60 dials"
+            icon={PhoneCall}
+            accent="text-[#F59E0B]"
+            progress={(callsToday / 60) * 100}
+          />
+          <TelemetryPlate
+            title="Connect Rate"
+            value={formatConnectRate(s?.connect_rate)}
+            hint="Live decision makers reached"
+            icon={Percent}
+            accent="text-[#38BDF8]"
+            progress={connectPct}
+          />
+          <TelemetryPlate
+            title="Meetings Booked"
+            value={String(s?.meetings_booked ?? 0)}
+            hint="Confirmed calendar holds"
+            icon={CalendarCheck}
+            accent="text-[#10B981]"
+          />
+          <TelemetryPlate
+            title="Pipeline Added"
+            value={s?.pipeline_added != null ? `$${Math.round(s.pipeline_added).toLocaleString()}` : "—"}
+            hint="Attributed outbound value"
+            icon={TrendingUp}
+            accent="text-[#F59E0B]"
+          />
+          <TelemetryPlate
+            title="Avg Duration"
+            value={formatDuration(s?.avg_duration)}
+            hint="Per connected conversation"
+            icon={Timer}
+            accent="text-[#A1A6B0]"
+          />
+        </div>
+      </div>
+
+      {/* Operations Quick-Launch Dock */}
+      <div>
+        <h2 className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A6B0]">
+          Operations Dock
+        </h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            {
+              href: "/calls",
+              title: "Launch Call Cockpit",
+              desc: "Open the live calling desk with objection quick-fire scripts and instant outcome logging.",
+              icon: Phone,
+              meta: "LIVE DESK",
+              color: "border-[#F59E0B]/40 hover:border-[#F59E0B]",
+            },
+            {
+              href: "/prospects",
+              title: "Triage Prospects",
+              desc: "Search, filter, and sort scored B2B accounts with pain points and buying-intent signals.",
+              icon: Users,
+              meta: "DIRECTORY",
+              color: "border-[#282D37] hover:border-[#38BDF8]",
+            },
+            {
+              href: "/campaigns",
+              title: "Manage Campaigns",
+              desc: "Create, pause, or activate multi-channel outbound sequences across call, email, and LinkedIn.",
+              icon: Megaphone,
+              meta: "SEQUENCES",
+              color: "border-[#282D37] hover:border-[#10B981]",
+            },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "group flex flex-col justify-between rounded-sm border bg-[#121418] p-5 transition-colors hover:bg-[#171A21]",
+                item.color,
+              )}
+            >
+              <div className="flex items-center justify-between">
+                <span className="rounded-sm border border-[#282D37] bg-[#1A1D24] p-2 text-[#F59E0B]">
+                  <item.icon className="size-4" />
+                </span>
+                <span className="flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8690A0] group-hover:text-[#F4F2ED]">
+                  {item.meta}
+                  <ArrowUpRight className="size-3.5" />
+                </span>
+              </div>
+              <div className="mt-5">
+                <h3 className="font-[family-name:var(--font-archivo)] text-base font-bold text-[#F4F2ED]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#A1A6B0]">{item.desc}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );

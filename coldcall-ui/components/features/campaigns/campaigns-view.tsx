@@ -97,7 +97,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
     <div className="flex h-full min-h-0 min-w-0 flex-col">
       <div className="mx-auto grid h-full min-h-0 min-w-0 w-full max-w-[1600px] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 sm:gap-8">
         <div className="min-w-0">
-          <div className="relative overflow-hidden rounded-2xl border-0 bg-surface-container-low/40 p-5 shadow-xl shadow-black/15 sm:p-7">
+          <div className="relative overflow-hidden rounded-sm border-0 bg-surface-container-low/40 p-5  sm:p-7">
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <header className="min-w-0 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -124,14 +124,14 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
                   variant="secondary"
                   disabled
                   title="Coming soon"
-                  className="w-full rounded-xl border border-outline-variant/30 bg-surface-container-high px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-on-surface-variant sm:w-auto"
+                  className="w-full rounded-sm border border-outline-variant/30 bg-surface-container-high px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-on-surface-variant sm:w-auto"
                 >
                   View archive
                 </Button>
                 <Button
                   type="button"
                   onClick={openCreate}
-                  className="w-full rounded-xl bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-on-primary shadow-lg shadow-primary/15 sm:w-auto"
+                  className="w-full rounded-sm bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-on-primary shadow-lg shadow-primary/15 sm:w-auto"
                 >
                   <Plus className="mr-2 size-4" aria-hidden />
                   New campaign
@@ -174,7 +174,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
               <Card
                 key={String(item.id ?? idx)}
                 className={cn(
-                  "group relative overflow-hidden rounded-2xl border-0 border-l-4 bg-surface-container transition-all hover:shadow-lg",
+                  "group relative overflow-hidden rounded-sm border-0 border border-[#282D37] bg-surface-container transition-all hover:shadow-lg",
                   borderAccent,
                 )}
               >
@@ -223,7 +223,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
                     ].map((cell) => (
                       <div
                         key={cell.k}
-                        className="rounded-xl border-0 bg-surface-container-low/80 px-2 py-2.5 text-center sm:px-3"
+                        className="rounded-sm border-0 bg-surface-container-low/80 px-2 py-2.5 text-center sm:px-3"
                       >
                         <div className="text-[0.6rem] font-semibold uppercase tracking-wide text-on-surface-variant">{cell.k}</div>
                         <div
@@ -243,7 +243,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
                       type="button"
                       variant="secondary"
                       size="sm"
-                      className="flex-1 rounded-xl border border-outline-variant/30 bg-surface-container-high"
+                      className="flex-1 rounded-sm border border-outline-variant/30 bg-surface-container-high"
                       onClick={() => openEdit(item)}
                     >
                       <Pencil className="mr-2 size-3.5" aria-hidden />
@@ -253,7 +253,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
                       type="button"
                       variant="secondary"
                       size="sm"
-                      className="flex-1 rounded-xl border border-outline-variant/30 bg-surface-container-high text-destructive hover:bg-destructive/10"
+                      className="flex-1 rounded-sm border border-outline-variant/30 bg-surface-container-high text-[#FB7185] hover:bg-destructive/10"
                       onClick={() => openDelete(item)}
                     >
                       <Trash2 className="mr-2 size-3.5" aria-hidden />
@@ -263,7 +263,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
                       type="button"
                       size="sm"
                       className={cn(
-                        "flex-1 rounded-xl border font-semibold",
+                        "flex-1 rounded-sm border font-semibold",
                         status === "paused" || status === "draft"
                           ? "border-primary/25 bg-primary/10 text-primary hover:bg-primary/15"
                           : "border-outline-variant/30 bg-surface-container-highest text-on-surface hover:bg-surface-container-high",
@@ -313,12 +313,12 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
             type="button"
             onClick={openCreate}
             className={cn(
-              "group flex min-h-[280px] w-full flex-col items-center justify-center rounded-2xl border-0 bg-surface-container-lowest/80 p-8 text-center transition-all",
+              "group flex min-h-[280px] w-full flex-col items-center justify-center rounded-sm border-0 bg-surface-container-lowest/80 p-8 text-center transition-all",
               "hover:bg-surface-container-low hover:shadow-lg hover:shadow-primary/5",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
             )}
           >
-            <span className="mb-4 flex size-16 items-center justify-center rounded-2xl bg-surface-container-high ring-0 transition-colors group-hover:bg-primary/10">
+            <span className="mb-4 flex size-16 items-center justify-center rounded-sm bg-surface-container-high ring-0 transition-colors group-hover:bg-primary/10">
               <Megaphone className="size-7 text-primary" aria-hidden />
             </span>
             <span className="text-lg font-bold text-on-surface">Launch new campaign</span>
@@ -327,7 +327,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <Card className="rounded-2xl border-0 bg-surface-container py-6 md:col-span-2">
+          <Card className="rounded-sm border-0 bg-surface-container py-6 md:col-span-2">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pb-2 pt-0 sm:px-6">
               <CardTitle className="text-base font-bold">Fleet overview</CardTitle>
               <Badge variant="outline" className="border-primary/25 bg-primary/5 text-[0.65rem] text-primary">
@@ -349,7 +349,7 @@ export function CampaignsView({ initialItems = [] }: { initialItems?: CampaignRe
               </div>
             </CardContent>
           </Card>
-          <Card className="rounded-2xl border-0 bg-gradient-to-br from-primary/10 to-transparent py-6">
+          <Card className="rounded-sm border-0 bg-[#121418] border border-[#282D37] py-6">
             <CardContent className="space-y-3 px-5 sm:px-6">
               <CardTitle className="text-base font-bold">Tip</CardTitle>
               <p className="text-sm leading-relaxed text-on-surface-variant">

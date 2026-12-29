@@ -62,10 +62,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                         <Link
                           href={item.href}
                           className={cn(
-                            "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium",
+                            "flex items-center gap-3 rounded-sm px-3 py-3 text-sm font-medium",
                             pathname === item.href || pathname.startsWith(`${item.href}/`)
-                              ? "bg-surface-container-high text-on-surface"
-                              : "text-on-surface-variant hover:bg-surface-container-high/70 hover:text-on-surface",
+                              ? "bg-[#F59E0B] font-semibold text-[#0A0B0D]"
+                              : "text-[#A1A6B0] hover:bg-[#1A1D24] hover:text-[#F4F2ED]",
                           )}
                         >
                           <Icon className="size-5 shrink-0 opacity-80" />
@@ -96,14 +96,34 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </nav>
           </div>
           <div className="flex items-center gap-3">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Notifications">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-sm border border-[#282D37] bg-[#1A1D24] text-[#A1A6B0] hover:text-[#F4F2ED]" aria-label="Notifications">
                   <Bell className="size-4" />
                 </Button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Notifications</TooltipContent>
-            </Tooltip>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                sideOffset={8}
+                className="w-72 rounded-sm border border-[#282D37] bg-[#121418] p-0 text-[#F4F2ED] shadow-xl shadow-black/50"
+              >
+                <div className="border-b border-[#282D37] px-4 py-3">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F59E0B]">
+                    Desk Notifications
+                  </p>
+                </div>
+                <div className="divide-y divide-[#282D37] text-xs">
+                  <div className="px-4 py-3">
+                    <p className="font-semibold text-[#F4F2ED]">Broadcast desk online</p>
+                    <p className="mt-0.5 text-[#A1A6B0]">All outbound sequences are synced.</p>
+                  </div>
+                  <div className="px-4 py-3">
+                    <p className="font-semibold text-[#F4F2ED]">Reports refreshed</p>
+                    <p className="mt-0.5 text-[#A1A6B0]">Daily connect metrics are up to date.</p>
+                  </div>
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative size-9 rounded-full p-0" aria-label="Account menu">
@@ -141,7 +161,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 <div className="p-1.5">
                   <DropdownMenuItem
                     variant="destructive"
-                    className="cursor-pointer gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold focus:bg-destructive/15"
+                    className="cursor-pointer gap-2 rounded-sm px-3 py-2.5 text-sm font-semibold text-[#FB7185] focus:bg-[#881337]/30"
                     onSelect={(e) => {
                       e.preventDefault();
                       void logout();

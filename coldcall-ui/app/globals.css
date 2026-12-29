@@ -58,8 +58,10 @@
   --color-muted-foreground: var(--on-surface-variant);
   --color-accent: var(--surface-container-high);
   --color-accent-foreground: var(--on-surface);
-  --color-destructive: var(--error-container);
-  --color-destructive-foreground: var(--on-error-container);
+  --color-primary-foreground: var(--on-primary);
+  --color-secondary-foreground: var(--on-secondary);
+  --color-destructive: var(--tertiary);
+  --color-destructive-foreground: var(--on-error);
   --color-border: var(--outline-variant);
   --color-input: var(--outline-variant);
   --color-ring: var(--primary);
@@ -72,19 +74,19 @@
 
 @layer base {
   :root {
-    --background: #101113;
-    --on-background: #f2efe9;
-    --surface: #101113;
-    --surface-dim: #0b0c0e;
-    --surface-bright: #2d323b;
-    --surface-container-lowest: #0b0c0e;
-    --surface-container-low: #16181c;
-    --surface-container: #1c1f24;
-    --surface-container-high: #242830;
-    --surface-container-highest: #2d323b;
-    --surface-variant: #2d323b;
-    --outline: #6e7684;
-    --outline-variant: #2e333d;
+    --background: #0a0b0d;
+    --on-background: #f4f2ed;
+    --surface: #0a0b0d;
+    --surface-dim: #07080a;
+    --surface-bright: #282d37;
+    --surface-container-lowest: #07080a;
+    --surface-container-low: #121418;
+    --surface-container: #1a1d24;
+    --surface-container-high: #22262f;
+    --surface-container-highest: #2b303b;
+    --surface-variant: #2b303b;
+    --outline: #6b7280;
+    --outline-variant: #282d37;
 
     --primary: #f59e0b;
     --primary-fixed-dim: #fbbf24;

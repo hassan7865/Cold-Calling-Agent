@@ -23,21 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "CallAgent",
-  description: "Cold calling operations platform",
+  description: "Precision outbound calling & sales telemetry studio",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${archivo.variable} ${albert.variable} ${jetbrainsMono.variable} dark`} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        />
-      </head>
-      <body className="min-h-screen bg-background text-on-surface font-sans antialiased selection:bg-[#F59E0B] selection:text-[#101113]">
+      <body className="min-h-screen bg-background text-on-surface font-sans antialiased selection:bg-[#F59E0B] selection:text-[#0A0B0D]">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

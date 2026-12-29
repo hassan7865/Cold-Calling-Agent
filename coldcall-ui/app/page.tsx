@@ -201,8 +201,8 @@ function MetricsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
           {metrics.map((metric, index) => (
             <div key={index}>
-              <div className="text-5xl md:text-7xl font-extrabold text-on-surface mb-3 drop-shadow-[0_0_12px_rgba(78,222,163,0.4)]">{metric.value}</div>
-              <div className="text-xs font-bold uppercase tracking-widest text-primary">{metric.label}</div>
+              <div className="mb-3 font-[family-name:var(--font-archivo)] text-5xl font-extrabold text-[#F4F2ED] tabular-nums md:text-7xl">{metric.value}</div>
+              <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#F59E0B]">{metric.label}</div>
             </div>
           ))}
         </div>
@@ -213,22 +213,22 @@ function MetricsSection() {
 
 function CTASection() {
   return (
-    <section className="py-32 px-6 flex flex-col items-center text-center">
-      <div className="relative max-w-3xl rounded-2xl border border-outline-variant/20 p-12 lg:p-16 overflow-hidden">
-        <h2 className="text-3xl md:text-5xl font-extrabold text-on-surface mb-6 leading-tight relative z-10">
-          Ready to synchronize?
+    <section className="flex flex-col items-center px-6 py-28 text-center">
+      <div className="relative max-w-3xl rounded-sm border border-[#282D37] bg-[#121418] p-12 lg:p-16">
+        <h2 className="mb-6 font-[family-name:var(--font-archivo)] text-3xl font-extrabold leading-tight text-[#F4F2ED] md:text-5xl">
+          Ready to go live?
         </h2>
-        <p className="text-on-surface-variant text-lg mb-10 relative z-10">
-          Initialize your terminal today and experience the future of high-density sales automation.
+        <p className="mb-10 text-lg text-[#A1A6B0]">
+          Open your broadcast desk and run outbound calls with live script intelligence and telemetry.
         </p>
 
-        <div className="flex justify-center relative z-10">
-          <Button size="lg" className="h-14 px-10 rounded-xl bg-primary text-on-primary text-sm font-bold uppercase tracking-widest shadow-[0_0_30px_rgba(78,222,163,0.3)] hover:scale-105 active:scale-95 transition-all" asChild>
-            <Link href="/login">Initialize your terminal</Link>
+        <div className="flex justify-center">
+          <Button size="lg" className="h-12 rounded-sm bg-[#F59E0B] px-10 text-xs font-bold uppercase tracking-widest text-[#0A0B0D] hover:bg-[#FBBF24]" asChild>
+            <Link href="/login">Launch Broadcast Desk</Link>
           </Button>
         </div>
 
-        <div className="mt-10 text-[10px] font-mono text-on-surface-variant uppercase tracking-widest">
+        <div className="mt-10 font-mono text-[10px] uppercase tracking-widest text-[#6B7280]">
           v6.1.0-STABLE // ENCRYPTION: AES-256-GCM
         </div>
       </div>
@@ -268,10 +268,10 @@ function Footer() {
 
 function Nav() {
   return (
-    <nav className="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-4 backdrop-blur-xl bg-surface-dim/80 border-b border-outline-variant/10">
-      <Link href="/" className="text-xl font-extrabold tracking-widest text-primary uppercase">CallAgent</Link>
-      <Button className="bg-primary-container text-on-primary-container px-5 py-2 rounded-lg font-bold uppercase tracking-wider text-xs hover:bg-primary transition-all active:scale-95" asChild>
-        <Link href="/login">Connect Terminal</Link>
+    <nav className="fixed top-0 z-50 flex w-full items-center justify-between border-b border-[#282D37] bg-[#0A0B0D]/95 px-6 py-4 backdrop-blur-sm md:px-12">
+      <Link href="/" className="font-[family-name:var(--font-archivo)] text-xl font-extrabold uppercase tracking-widest text-[#F59E0B]">CallAgent</Link>
+      <Button className="rounded-sm bg-[#F59E0B] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#0A0B0D] hover:bg-[#FBBF24]" asChild>
+        <Link href="/login">Open Desk</Link>
       </Button>
     </nav>
   );

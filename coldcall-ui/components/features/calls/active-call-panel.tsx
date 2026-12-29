@@ -1,181 +1,291 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useEffect, useState } from "react";
+import {
+  CheckCircle2,
+  Mic,
+  MicOff,
+  NotebookPen,
+  Pause,
+  PhoneOff,
+  Play,
+  Radio,
+  Sparkles,
+  Timer,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+
+const OBJECTIONS: { id: string; label: string; rebuttal: string }[] = [
+  {
+    id: "email",
+    label: "Send an email",
+    rebuttal:
+      "Happy to send a brief summary. So I only include what matters to Linear, is ramp time or pipeline visibility the bigger priority this quarter?",
+  },
+  {
+    id: "busy",
+    label: "Too busy right now",
+    rebuttal:
+      "Totally fair — I caught you cold. Take 20 seconds: if this looks relevant, we book 12 minutes Thursday; if not, I close the loop permanently. Fair?",
+  },
+  {
+    id: "competitor",
+    label: "Using competitor",
+    rebuttal:
+      "Most teams we speak with already run a sequencer. The difference is live signal routing and instant objection pivots during the call itself — worth comparing before renewal?",
+  },
+  {
+    id: "budget",
+    label: "No budget",
+    rebuttal:
+      "Understood — not asking to spend budget today. Most leaders benchmark us now so they know whether consolidating two tools saves spend next cycle.",
+  },
+];
+
+function formatTimer(totalSec: number): string {
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 
 export function ActiveCallPanel() {
+  const [seconds, setSeconds] = useState(154);
+  const [muted, setMuted] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [activeObjection, setActiveObjection] = useState<string | null>(null);
+  const [outcome, setOutcome] = useState("followup");
+  const [notes, setNotes] = useState(
+    "Confirmed Q3 outbound expansion. Prospect wants a 15-min walkthrough of live objection routing and HubSpot auto-logging.",
+  );
+
+  useEffect(() => {
+    if (paused || ended) return;
+    const id = window.setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [paused, ended]);
+
+  const selectedRebuttal = OBJECTIONS.find((o) => o.id === activeObjection);
+
+  const handleLog = () => {
+    toast.success(`Call logged as "${outcome.replace("_", " ")}" (${formatTimer(seconds)})`);
+  };
+
   return (
-    <div className="grid h-full min-h-0 min-w-0 w-full grid-rows-[auto_minmax(0,1fr)] gap-6 sm:gap-8">
-      <div className="min-w-0">
-        <div className="relative overflow-hidden rounded-2xl border-0 bg-surface-container-low/40 p-5 shadow-xl shadow-black/15 sm:p-7">
-          <div className="relative flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <Badge variant="outline" className="border-primary/35 bg-primary/10 text-[10px] uppercase tracking-widest text-primary">Call log</Badge>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant">Live session</span>
+    <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pr-1">
+      {/* Broadcast Call Header */}
+      <div className="rounded-sm border border-[#282D37] bg-[#121418] p-5 sm:p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3.5">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-[#F59E0B]/40 bg-[#F59E0B]/15 font-mono text-sm font-bold text-[#F59E0B]">
+              KS
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl">Live conversation workspace</h1>
-            <p className="max-w-2xl text-sm text-on-surface-variant">Capture call outcome and notes with fewer context switches while the line is active.</p>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-[family-name:var(--font-archivo)] text-xl font-extrabold tracking-tight text-[#F4F2ED]">
+                  Karri Saarinen
+                </h1>
+                <Badge
+                  className={cn(
+                    "rounded-sm font-mono text-[10px] font-bold uppercase tracking-wider",
+                    ended
+                      ? "bg-[#282D37] text-[#A1A6B0]"
+                      : paused
+                        ? "bg-[#F59E0B]/20 text-[#FBBF24]"
+                        : "bg-[#10B981]/20 text-[#34D399]",
+                  )}
+                >
+                  {ended ? "Ended" : paused ? "On Hold" : "Live Call"}
+                </Badge>
+              </div>
+              <p className="mt-0.5 text-xs text-[#A1A6B0]">
+                Linear · CEO · Series B SaaS · Inbound intent score 94
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2 rounded-sm border border-[#282D37] bg-[#0A0B0D] px-3 py-2 font-mono text-sm font-bold text-[#F59E0B] tabular-nums">
+              <Timer className="size-4" />
+              {formatTimer(seconds)}
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setMuted((m) => !m)}
+              className={cn(
+                "rounded-sm border-[#282D37] bg-[#1A1D24] text-[#F4F2ED] hover:bg-[#22262F]",
+                muted && "border-[#F59E0B] text-[#F59E0B]",
+              )}
+              disabled={ended}
+            >
+              {muted ? <MicOff className="mr-1.5 size-3.5" /> : <Mic className="mr-1.5 size-3.5" />}
+              {muted ? "Muted" : "Mute"}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setPaused((p) => !p)}
+              className="rounded-sm border-[#282D37] bg-[#1A1D24] text-[#F4F2ED] hover:bg-[#22262F]"
+              disabled={ended}
+            >
+              {paused ? <Play className="mr-1.5 size-3.5" /> : <Pause className="mr-1.5 size-3.5" />}
+              {paused ? "Resume" : "Hold"}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => {
+                if (ended) {
+                  setEnded(false);
+                  setPaused(false);
+                  setSeconds(0);
+                } else {
+                  setEnded(true);
+                }
+              }}
+              className={cn(
+                "rounded-sm font-semibold",
+                ended
+                  ? "bg-[#10B981] text-[#052E16] hover:bg-[#34D399]"
+                  : "bg-[#E11D48] text-white hover:bg-[#F43F5E]",
+              )}
+            >
+              {ended ? <Radio className="mr-1.5 size-3.5" /> : <PhoneOff className="mr-1.5 size-3.5" />}
+              {ended ? "Redial" : "End call"}
+            </Button>
           </div>
         </div>
       </div>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col border-t border-outline-variant/15 pt-5 text-on-surface sm:pt-6">
-        <div
-          className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain pb-1 [scrollbar-gutter:stable]"
-          role="region"
-          aria-label="Live call workspace"
-        >
-              <div className="space-y-6 p-1 sm:space-y-8 sm:p-2">
-      <div className="relative grid w-full grid-cols-1 gap-4 overflow-hidden rounded-xl border-0 bg-surface-container lg:grid-cols-12">
-        <CardContent className="col-span-7 flex flex-col p-6 sm:p-8 lg:p-10">
-          <div className="mb-7 flex justify-center">
-            <div className="relative flex items-center justify-center">
-              <div className="pulse-ring absolute size-14 rounded-full bg-primary/20" />
-              <div className="size-4 rounded-full bg-primary shadow-[0_0_15px_var(--primary)]" />
-            </div>
-          </div>
 
-          <div className="mb-10 space-y-2 text-center">
-            <Badge variant="outline" className="border-primary/30 bg-primary/5 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Live call</Badge>
-            <h2 className="text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl md:text-4xl">Karri Saarinen</h2>
-            <p className="text-base font-medium text-on-surface-variant sm:text-lg">Linear</p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-outline-variant/20 bg-surface-container-low px-4 py-1.5">
-              <span className="material-symbols-outlined text-sm text-primary">schedule</span>
-              <span className="font-mono text-lg text-on-surface">00:02:34</span>
-            </div>
-          </div>
-
-          <div className="mt-auto flex flex-wrap items-center justify-center gap-3 pt-8 sm:gap-4">
-            <Button size="icon" variant="secondary" className="size-12 rounded-full border border-outline-variant/25 bg-surface-container-highest sm:size-14">
-              <span className="material-symbols-outlined">mic_off</span>
-            </Button>
-            <Button size="icon" variant="secondary" className="size-12 rounded-full border border-outline-variant/25 bg-surface-container-highest sm:size-14">
-              <span className="material-symbols-outlined">pause</span>
-            </Button>
-            <Button size="icon" variant="secondary" className="size-12 rounded-full border border-outline-variant/25 bg-surface-container-highest sm:size-14">
-              <span className="material-symbols-outlined">edit_note</span>
-            </Button>
-            <Separator orientation="vertical" className="mx-1 hidden h-10 bg-outline-variant/30 sm:block" />
-            <Separator orientation="horizontal" className="my-1 w-full bg-outline-variant/30 sm:hidden" />
-            <Button className="h-12 w-full gap-2 rounded-xl bg-error-container px-6 font-semibold text-on-error-container hover:brightness-110 sm:h-14 sm:w-auto sm:px-8">
-              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>
-                call_end
-              </span>
-              End call
-            </Button>
-          </div>
-        </CardContent>
-
-        <CardContent className="col-span-5 flex flex-col gap-6 bg-surface-container-low p-6 sm:p-8">
-          <div>
-            <h3 className="mb-4 flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-on-surface-variant">
-              <span className="size-1.5 rounded-full bg-primary" />
-              Live script tracking
-            </h3>
-            <Tabs defaultValue="intro" className="w-full">
-              <TabsList className="mb-4 h-auto w-full flex-wrap justify-start gap-1 rounded-xl border-0 bg-surface-container p-1">
-                <TabsTrigger value="intro" className="text-xs">Introduction</TabsTrigger>
-                <TabsTrigger value="value" className="text-xs">Value prop</TabsTrigger>
-                <TabsTrigger value="objections" className="text-xs">Objections</TabsTrigger>
-              </TabsList>
-              <TabsContent value="intro" className="mt-0 space-y-4">
-                <div className="rounded-xl border border-primary/30 bg-surface-container p-4">
-                  <Badge className="mb-2 bg-primary/15 text-[10px] font-bold uppercase tracking-wider text-primary">Current</Badge>
-                  <p className="italic leading-relaxed text-on-surface">
-                    &quot;Hi Karri, I&apos;m calling because I noticed Linear is scaling sales ops. I wanted to share how our
-                    agent helps teams like yours...&quot;
-                  </p>
-                </div>
+      {/* 3-Pane Cockpit */}
+      <div className="grid gap-5 lg:grid-cols-12">
+        {/* Left + Center: Script & Objections */}
+        <div className="space-y-5 lg:col-span-7">
+          <div className="rounded-sm border border-[#282D37] bg-[#121418] p-5">
+            <Tabs defaultValue="intro">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#282D37] pb-3">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F59E0B]">
+                  Live Script Engine
+                </p>
+                <TabsList className="rounded-sm border border-[#282D37] bg-[#0A0B0D] p-0.5">
+                  <TabsTrigger value="intro" className="rounded-sm px-3 text-xs data-[state=active]:bg-[#F59E0B] data-[state=active]:text-[#0A0B0D]">
+                    Intro
+                  </TabsTrigger>
+                  <TabsTrigger value="value" className="rounded-sm px-3 text-xs data-[state=active]:bg-[#F59E0B] data-[state=active]:text-[#0A0B0D]">
+                    Value Prop
+                  </TabsTrigger>
+                  <TabsTrigger value="close" className="rounded-sm px-3 text-xs data-[state=active]:bg-[#F59E0B] data-[state=active]:text-[#0A0B0D]">
+                    Close
+                  </TabsTrigger>
+                </TabsList>
+              </div>
+              <TabsContent value="intro" className="text-sm leading-relaxed text-[#F4F2ED]">
+                &ldquo;Hey Karri — calling because we noticed Linear is scaling outbound coverage across North America. Teams in that stage usually lose hours logging calls and switching scripts mid-conversation. Got 30 seconds for how we cut that down?&rdquo;
               </TabsContent>
-              <TabsContent value="value" className="mt-0 rounded-xl border-0 bg-surface-container p-4">
-                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Value proposition</p>
-                <p className="leading-relaxed text-on-surface-variant">Discuss the 30% reduction in call latency and AI-driven prospect qualification.</p>
+              <TabsContent value="value" className="text-sm leading-relaxed text-[#F4F2ED]">
+                &ldquo;We unify prospect research, live objection pivots, and automatic CRM call summaries in one zero-latency desk so reps stay in the conversation instead of hunting through tabs.&rdquo;
               </TabsContent>
-              <TabsContent value="objections" className="mt-0 rounded-xl border-0 bg-surface-container p-4">
-                <p className="text-sm text-on-surface-variant">Use quick-fire buttons below for common objections.</p>
+              <TabsContent value="close" className="text-sm leading-relaxed text-[#F4F2ED]">
+                &ldquo;If we show a 15-minute live run tailored to your SDR workflow, does Thursday morning or Friday afternoon work better?&rdquo;
               </TabsContent>
             </Tabs>
           </div>
 
-          <div>
-            <h3 className="mb-3 text-xs uppercase tracking-[0.12em] text-on-surface-variant">Objection quick-fire</h3>
-            <div className="grid grid-cols-2 gap-2.5">
-              {["Too Busy", "Not Interested", "Send Info", "Call Later"].map((item) => (
-                <Button key={item} variant="secondary" className="rounded-xl border border-outline-variant/25 bg-surface-container-highest py-2.5 text-xs font-semibold hover:bg-primary hover:text-on-primary">
-                  {item}
-                </Button>
+          <div className="rounded-sm border border-[#282D37] bg-[#121418] p-5">
+            <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+              Objection Quick-Fire
+            </p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {OBJECTIONS.map((obj) => (
+                <button
+                  key={obj.id}
+                  type="button"
+                  onClick={() => setActiveObjection(obj.id)}
+                  className={cn(
+                    "rounded-sm border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors",
+                    activeObjection === obj.id
+                      ? "border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24]"
+                      : "border-[#282D37] bg-[#0A0B0D] text-[#D1D5DB] hover:border-[#38BDF8] hover:text-white",
+                  )}
+                >
+                  {obj.label}
+                </button>
               ))}
             </div>
-          </div>
-
-          <div className="mt-auto rounded-xl border-0 bg-surface-container p-4">
-            <div className="flex items-center gap-3">
-              <Avatar className="size-10 border border-outline-variant/25">
-                <AvatarImage
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB22HFIya-5_guCz6sZO_YH_G1lgu13O6rn3gcOO3puFRT9a1U48ADyvThwiReASZEoTbbGr3Ynkc_F4N1j3AAmFxExRJbKXAPbLF7E5fogUWimvYIxKQZWs-kQpYCVeWc9cTdMkJYs9b83dOo2OR_YpO1yOIhGMuKzjRj0GXSghn3xbd-ZHnYEmx8XWKSY61LKh8qvB46gjxGWqt1BvxADXNHtaluUnrTct5dZ9SwVO_YMjyQzPEOSI62XGKerxIbwydvaHRVpTUPE"
-                  alt="Company logo"
-                />
-                <AvatarFallback className="bg-surface-container-high text-xs">LI</AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="text-sm font-bold text-on-surface">Linear Inc.</p>
-                <p className="text-xs text-on-surface-variant">Last touch: 2 days ago</p>
+            {selectedRebuttal ? (
+              <div className="mt-4 rounded-sm border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-4">
+                <p className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F59E0B]">
+                  Suggested Pivot · {selectedRebuttal.label}
+                </p>
+                <p className="text-sm leading-relaxed text-[#F4F2ED]">&ldquo;{selectedRebuttal.rebuttal}&rdquo;</p>
               </div>
-            </div>
+            ) : null}
           </div>
-        </CardContent>
-      </div>
+        </div>
 
-      <Card className="relative w-full overflow-hidden rounded-2xl border-0 bg-surface-container-highest/75 py-6 shadow-xl backdrop-blur-xl sm:py-7">
-        <Badge className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-primary-container px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest text-on-primary-container sm:right-4 sm:top-4 sm:px-2.5 sm:py-1 sm:text-[10px]">
-          <span className="material-symbols-outlined text-[14px]">auto_awesome</span>
-          AI pre-filled
-        </Badge>
-        <CardHeader className="space-y-1 px-5 pb-4 pt-0 sm:px-7">
-          <CardTitle className="text-base font-bold sm:text-lg">Call summary</CardTitle>
-          <p className="text-xs text-on-surface-variant">Confirm outcome and commit notes to timeline.</p>
-        </CardHeader>
-        <CardContent className="space-y-5 px-5 pb-6 pt-0 sm:px-7 sm:pb-7">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Outcome</Label>
-              <Select defaultValue="meeting_scheduled">
-                <SelectTrigger className="h-10 border border-outline-variant/25 bg-surface-container-low text-on-surface">
-                  <SelectValue />
+        {/* Right: AI Pre-filled Disposition Logger */}
+        <div className="rounded-sm border border-[#282D37] bg-[#121418] p-5 lg:col-span-5">
+          <div className="mb-4 flex items-center justify-between border-b border-[#282D37] pb-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="size-4 text-[#F59E0B]" />
+              <h2 className="font-[family-name:var(--font-archivo)] text-sm font-bold text-[#F4F2ED]">
+                Post-Call Disposition
+              </h2>
+            </div>
+            <span className="rounded-sm bg-[#38BDF8]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#38BDF8]">
+              AI DRAFT
+            </span>
+          </div>
+
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A1A6B0]">
+                Call Outcome
+              </label>
+              <Select value={outcome} onValueChange={setOutcome}>
+                <SelectTrigger className="h-10 w-full rounded-sm border-[#282D37] bg-[#0A0B0D] text-sm text-[#F4F2ED]">
+                  <SelectValue placeholder="Select outcome" />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="meeting_scheduled">Meeting scheduled</SelectItem>
-                  <SelectItem value="follow_up">Follow-up required</SelectItem>
-                  <SelectItem value="wrong_poc">Wrong point of contact</SelectItem>
-                  <SelectItem value="not_fit">Not a fit</SelectItem>
+                <SelectContent className="rounded-sm border-[#282D37] bg-[#121418] text-[#F4F2ED]">
+                  <SelectItem value="meeting_booked">Meeting booked</SelectItem>
+                  <SelectItem value="followup">Follow-up scheduled</SelectItem>
+                  <SelectItem value="voicemail">Left voicemail</SelectItem>
+                  <SelectItem value="no_interest">Not interested</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Next step</Label>
-              <Input className="h-10 border border-outline-variant/25 bg-surface-container-low" defaultValue="Send calendar invite" />
+
+            <div className="space-y-1.5">
+              <label className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A1A6B0]">
+                <NotebookPen className="size-3" />
+                Call Notes
+              </label>
+              <Textarea
+                rows={6}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="rounded-sm border-[#282D37] bg-[#0A0B0D] text-sm leading-relaxed text-[#F4F2ED] focus-visible:border-[#F59E0B] focus-visible:ring-0"
+              />
             </div>
+
+            <Button
+              type="button"
+              onClick={handleLog}
+              className="h-10 w-full gap-2 rounded-sm bg-[#F59E0B] text-xs font-bold uppercase tracking-[0.12em] text-[#0A0B0D] hover:bg-[#FBBF24]"
+            >
+              <CheckCircle2 className="size-4" />
+              Submit &amp; Log Call
+            </Button>
           </div>
-          <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Notes</Label>
-            <Textarea
-              className="min-h-[96px] border border-outline-variant/25 bg-surface-container-low text-sm text-on-surface"
-              defaultValue="Karri was interested in performance metrics for high-volume enterprise accounts. Scheduling a demo for Thursday morning to dive deeper into API integrations."
-            />
-          </div>
-          <div className="flex justify-stretch pt-1 sm:justify-end">
-            <Button className="w-full rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-on-primary shadow-lg shadow-primary/20 sm:w-auto">Submit &amp; log call</Button>
-          </div>
-        </CardContent>
-      </Card>
-              </div>
         </div>
       </div>
     </div>

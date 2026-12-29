@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Lock, Mail } from "lucide-react";
+import { ArrowRight, Loader2, Lock, Mail, RadioTower } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useLogin } from "@/hooks/use-auth";
 import { LoginSchema, loginSchema } from "@/lib/validations/auth";
@@ -16,6 +17,7 @@ import { cn } from "@/lib/utils";
 export default function LoginPage() {
   const router = useRouter();
   const loginMutation = useLogin();
+  const [remember, setRemember] = useState(true);
   const form = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
@@ -34,144 +36,160 @@ export default function LoginPage() {
   const passwordErr = form.formState.errors.password?.message;
 
   return (
-    <div className="relative min-h-dvh bg-[#0B0C0E] text-on-surface selection:bg-primary/30 selection:text-on-primary">
-      {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute bottom-0 left-1/2 h-px w-[min(100%,48rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
-      </div>
+    <div className="grid min-h-dvh grid-cols-1 bg-[#0A0B0D] text-[#F4F2ED] lg:grid-cols-12">
+      {/* Left Broadcast Panel */}
+      <aside className="hidden flex-col justify-between border-r border-[#282D37] bg-[#121418] p-10 lg:col-span-6 lg:flex xl:p-14">
+        <Link href="/" className="flex items-center gap-2.5 text-[#F59E0B]">
+          <RadioTower className="size-5" />
+          <span className="font-[family-name:var(--font-archivo)] text-xl font-extrabold tracking-tight text-[#F4F2ED]">
+            CallAgent
+          </span>
+        </Link>
 
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4 py-10 sm:justify-center sm:py-12">
-        {/* Brand */}
-        <header className="mb-8 text-center sm:mb-10">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary/90">CallAgent</p>
-          <h1 className="text-balance text-3xl font-extrabold tracking-tight text-on-surface sm:text-[2rem] sm:leading-tight">
-            Welcome back
+        <div className="max-w-lg space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-sm border border-[#282D37] bg-[#1A1D24] px-3 py-1">
+            <span className="size-1.5 rounded-full bg-[#10B981]" />
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A6B0]">
+              Broadcast Desk Active
+            </span>
+          </div>
+          <h1 className="font-[family-name:var(--font-archivo)] text-4xl font-extrabold leading-[1.06] tracking-tight text-white xl:text-5xl">
+            Run outbound calls with zero dead air.
           </h1>
-          <p className="mx-auto mt-3 max-w-sm text-pretty text-sm leading-relaxed text-on-surface-variant">
-            Sign in with your work email to open your pipeline workspace.
+          <p className="text-base leading-relaxed text-[#A1A6B0]">
+            Unified prospect triage, live objection scripts, multi-channel sequences, and call telemetry built for high-velocity SDR teams.
           </p>
-        </header>
-
-        {/* Form panel */}
-        <div className="rounded-2xl bg-gradient-to-b from-primary/[0.15] via-primary/[0.06] to-transparent p-px shadow-2xl shadow-black/40">
-          <div className="rounded-[15px] border border-outline-variant/10 bg-surface-container/95 px-5 py-7 backdrop-blur-sm sm:px-8 sm:py-8">
-            <form className="space-y-5" onSubmit={onSubmit} noValidate>
-              <div className="space-y-2">
-                <Label htmlFor="email" className="text-xs font-semibold text-on-surface-variant">
-                  Work email
-                </Label>
-                <div className="relative">
-                  <Mail
-                    className="pointer-events-none absolute left-3.5 top-1/2 size-[1.125rem] -translate-y-1/2 text-on-surface-variant/70"
-                    aria-hidden
-                  />
-                  <Input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    {...form.register("email")}
-                    placeholder="you@company.com"
-                    className={cn(
-                      "h-12 rounded-xl border border-outline-variant/25 bg-surface-container-low pl-11 pr-4 text-[15px] text-on-surface shadow-inner shadow-black/10 placeholder:text-on-surface-variant/50",
-                      "transition-colors focus-visible:border-primary/60 focus-visible:ring-2 focus-visible:ring-primary/25",
-                      emailErr && "border-error/50 focus-visible:border-error/60 focus-visible:ring-error/20",
-                    )}
-                  />
-                </div>
-                {emailErr ? <p className="text-xs font-medium text-error">{emailErr}</p> : null}
+          <div className="grid grid-cols-3 divide-x divide-[#282D37] rounded-sm border border-[#282D37] bg-[#0A0B0D]">
+            {[
+              { label: "Connect Rate", val: "38.4%", color: "text-[#F59E0B]" },
+              { label: "Avg Response", val: "12ms", color: "text-[#38BDF8]" },
+              { label: "Uptime", val: "99.9%", color: "text-[#10B981]" },
+            ].map((m) => (
+              <div key={m.label} className="p-4">
+                <p className={cn("font-mono text-xl font-bold tabular-nums", m.color)}>{m.val}</p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#8690A0]">{m.label}</p>
               </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor="password" className="text-xs font-semibold text-on-surface-variant">
-                    Password
-                  </Label>
-                  <Button variant="link" className="h-auto p-0 text-xs font-medium text-primary" asChild>
-                    <Link href="#">Forgot password?</Link>
-                  </Button>
-                </div>
-                <div className="relative">
-                  <Lock
-                    className="pointer-events-none absolute left-3.5 top-1/2 size-[1.125rem] -translate-y-1/2 text-on-surface-variant/70"
-                    aria-hidden
-                  />
-                  <Input
-                    id="password"
-                    type="password"
-                    autoComplete="current-password"
-                    {...form.register("password")}
-                    placeholder="Enter your password"
-                    className={cn(
-                      "h-12 rounded-xl border border-outline-variant/25 bg-surface-container-low pl-11 pr-4 text-[15px] text-on-surface shadow-inner shadow-black/10 placeholder:text-on-surface-variant/50",
-                      "transition-colors focus-visible:border-primary/60 focus-visible:ring-2 focus-visible:ring-primary/25",
-                      passwordErr && "border-error/50 focus-visible:border-error/60 focus-visible:ring-error/20",
-                    )}
-                  />
-                </div>
-                {passwordErr ? <p className="text-xs font-medium text-error">{passwordErr}</p> : null}
-              </div>
-
-              <div className="flex items-center gap-3 pt-1">
-                <Checkbox
-                  id="remember"
-                  className="border-outline-variant/40 data-[state=checked]:border-primary data-[state=checked]:bg-primary"
-                />
-                <Label htmlFor="remember" className="text-sm font-normal leading-none text-on-surface-variant">
-                  Keep me signed in on this device
-                </Label>
-              </div>
-
-              <Button
-                type="submit"
-                disabled={loginMutation.isPending}
-                className="mt-2 h-12 w-full rounded-xl bg-primary text-[13px] font-bold uppercase tracking-[0.12em] text-on-primary shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-primary/35 disabled:opacity-60"
-              >
-                {loginMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 size-4 animate-spin" />
-                    Signing in…
-                  </>
-                ) : (
-                  <>
-                    Sign in
-                    <span className="material-symbols-outlined ml-2 text-lg" aria-hidden>
-                      arrow_forward
-                    </span>
-                  </>
-                )}
-              </Button>
-            </form>
+            ))}
           </div>
         </div>
 
-        <p className="mt-8 text-center text-sm text-on-surface-variant">
-          Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-semibold text-primary underline-offset-4 hover:underline">
-            Create one
-          </Link>
-        </p>
-
-        <p className="mt-10 text-center text-[11px] text-on-surface-variant/70">
-          Encrypted connection · Your credentials are never stored in plain text
-        </p>
-
-        <footer className="mt-auto border-t border-outline-variant/10 pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 text-[10px] uppercase tracking-wider text-on-surface-variant/80 sm:flex-row sm:gap-6">
-            <span>© {new Date().getFullYear()} CallAgent</span>
-            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-              <Link href="/terms" className="hover:text-on-surface-variant">
-                Terms
-              </Link>
-              <Link href="/privacy" className="hover:text-on-surface-variant">
-                Privacy
-              </Link>
-              <Link href="/security" className="hover:text-on-surface-variant">
-                Security
-              </Link>
-            </div>
+        <footer className="flex items-center justify-between border-t border-[#282D37] pt-6 font-mono text-[11px] text-[#6B7280]">
+          <span>© 2026 CallAgent</span>
+          <div className="flex gap-4">
+            <Link href="/privacy" className="hover:text-[#F4F2ED]">Privacy</Link>
+            <Link href="/security" className="hover:text-[#F4F2ED]">Security</Link>
+            <Link href="/terms" className="hover:text-[#F4F2ED]">Terms</Link>
           </div>
         </footer>
-      </div>
+      </aside>
+
+      {/* Right Sign-in Form */}
+      <main className="flex flex-col items-center justify-center px-6 py-12 lg:col-span-6">
+        <div className="mb-8 flex w-full max-w-md items-center justify-between lg:hidden">
+          <Link href="/" className="flex items-center gap-2 text-[#F59E0B]">
+            <RadioTower className="size-5" />
+            <span className="font-[family-name:var(--font-archivo)] text-lg font-extrabold text-[#F4F2ED]">
+              CallAgent
+            </span>
+          </Link>
+          <Link href="/register" className="text-sm font-semibold text-[#F59E0B]">Create account</Link>
+        </div>
+
+        <div className="w-full max-w-md rounded-sm border border-[#282D37] bg-[#121418] p-7 sm:p-9">
+          <header className="mb-6 border-b border-[#282D37] pb-5">
+            <h2 className="font-[family-name:var(--font-archivo)] text-2xl font-extrabold tracking-tight text-[#F4F2ED]">
+              Welcome back
+            </h2>
+            <p className="mt-1 text-sm text-[#A1A6B0]">
+              Sign in with your work email to open your calling desk.
+            </p>
+          </header>
+
+          <form className="space-y-5" onSubmit={onSubmit} noValidate>
+            <div className="space-y-2">
+              <Label htmlFor="email" className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A1A6B0]">
+                Work email
+              </Label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#6B7280]" aria-hidden />
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  {...form.register("email")}
+                  placeholder="you@company.com"
+                  className={cn(
+                    "h-11 rounded-sm border border-[#282D37] bg-[#0A0B0D] pl-10 pr-4 text-sm text-[#F4F2ED] placeholder:text-[#6B7280] focus-visible:border-[#F59E0B] focus-visible:ring-0",
+                    emailErr && "border-[#F43F5E]",
+                  )}
+                />
+              </div>
+              {emailErr ? <p className="font-mono text-[11px] text-[#FB7185]">{emailErr}</p> : null}
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor="password" className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A1A6B0]">
+                  Password
+                </Label>
+                <span className="font-mono text-[10px] text-[#6B7280]">SSO / Admin reset</span>
+              </div>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#6B7280]" aria-hidden />
+                <Input
+                  id="password"
+                  type="password"
+                  autoComplete="current-password"
+                  {...form.register("password")}
+                  placeholder="Enter your password"
+                  className={cn(
+                    "h-11 rounded-sm border border-[#282D37] bg-[#0A0B0D] pl-10 pr-4 text-sm text-[#F4F2ED] placeholder:text-[#6B7280] focus-visible:border-[#F59E0B] focus-visible:ring-0",
+                    passwordErr && "border-[#F43F5E]",
+                  )}
+                />
+              </div>
+              {passwordErr ? <p className="font-mono text-[11px] text-[#FB7185]">{passwordErr}</p> : null}
+            </div>
+
+            <div className="flex items-center gap-2.5 pt-1">
+              <Checkbox
+                id="remember"
+                checked={remember}
+                onCheckedChange={(v) => setRemember(Boolean(v))}
+                className="rounded-sm border-[#3B4250] data-[state=checked]:border-[#F59E0B] data-[state=checked]:bg-[#F59E0B] data-[state=checked]:text-[#0A0B0D]"
+              />
+              <Label htmlFor="remember" className="cursor-pointer text-xs font-normal text-[#A1A6B0]">
+                Keep me signed in on this device
+              </Label>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loginMutation.isPending}
+              className="h-11 w-full rounded-sm bg-[#F59E0B] text-xs font-bold uppercase tracking-[0.14em] text-[#0A0B0D] hover:bg-[#FBBF24] disabled:opacity-60"
+            >
+              {loginMutation.isPending ? (
+                <>
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                  Signing in…
+                </>
+              ) : (
+                <>
+                  Sign in
+                  <ArrowRight className="ml-2 size-4" />
+                </>
+              )}
+            </Button>
+          </form>
+
+          <p className="mt-6 border-t border-[#282D37] pt-5 text-center text-sm text-[#A1A6B0]">
+            Don&apos;t have an account?{" "}
+            <Link href="/register" className="font-semibold text-[#F59E0B] underline-offset-4 hover:underline">
+              Create one
+            </Link>
+          </p>
+        </div>
+      </main>
     </div>
   );
 }
